@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReactJS (Part 2) Interactive Mastery Lab | Week 06</title>
+  <meta name="description" content="Trang học tập và ôn thi tương tác toàn diện tuần 06 ReactJS: Vòng đời, Hooks, Purity, Side Effects và kết nối API ReqRes có truy vết slide.">
+  <!-- Google Fonts Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header / Navigation Bar -->
+  <header class="header">
+    <div class="header-container">
+      <a href="#" class="brand" id="brand-home">
+        <div class="brand-logo">⚛️</div>
+        <div class="brand-text">
+          <h1>ReactJS (Part 2) Mastery</h1>
+          <p>Tuần 06: Lifecycle, Hooks, Purity & Side Effects (46 Slides)</p>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Course Navigation">
+        <button class="nav-tab-btn active" data-tab="lessons" id="tab-btn-lessons">
+          <span>📖</span> 8 Bài Học
+        </button>
+        <button class="nav-tab-btn" data-tab="examprep" id="tab-btn-examprep">
+          <span>⚡</span> Ôn Thi ExamPrep
+        </button>
+        <button class="nav-tab-btn" data-tab="reqres" id="tab-btn-reqres">
+          <span>🚀</span> Lab ReqRes (Slide 46)
+        </button>
+        <button class="nav-tab-btn" data-tab="dashboard" id="tab-btn-dashboard">
+          <span>📊</span> Độ Sẵn Sàng
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="progress-widget" title="Tiến độ hoàn thành 8 bài học">
+          <span>Tiến độ:</span>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="global-progress-bar"></div>
+          </div>
+          <span id="global-progress-text">0%</span>
+        </div>
+
+        <button class="theme-toggle-btn" id="theme-toggle-btn" title="Chuyển chế độ Sáng / Tối" aria-label="Toggle Dark/Light Mode">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="main-wrapper">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="main-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Lộ trình 8 Bài Học</div>
+        <input type="text" class="lesson-search-input" id="lesson-search-input" placeholder="🔍 Lọc bài học hoặc slide..." aria-label="Tìm kiếm bài học">
+      </div>
+      <ul class="lesson-list" id="lesson-list-container" role="list">
+        <!-- Rendered dynamically via script.js -->
+      </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-area" id="main-content-area">
+      
+      <!-- TAB 1: 8 LESSONS VIEW -->
+      <section id="section-lessons" class="tab-pane active" aria-labelledby="tab-btn-lessons">
+        <article class="lesson-card" id="active-lesson-card">
+          <!-- Lesson Header -->
+          <header class="lesson-header">
+            <div class="lesson-meta-bar">
+              <span class="meta-pill highlight" id="lesson-badge">Lesson 1</span>
+              <span class="meta-pill" id="lesson-slide-ref">Slide 03 - 09</span>
+              <span class="meta-pill" id="lesson-est-time">⏱️ 8 phút đọc</span>
+              <span class="meta-pill" id="lesson-difficulty">🟩 Dễ</span>
+            </div>
+            <h2 class="lesson-main-title" id="lesson-title">Đang tải nội dung...</h2>
+            <p class="lesson-subtitle" id="lesson-subtitle"></p>
+          </header>
+
+          <!-- Learning Objectives (lesson-generator pattern) -->
+          <div class="learning-objectives" id="lesson-objectives-block">
+            <h4>MỤC TIÊU BÀI HỌC</h4>
+            <ul id="lesson-objectives-list">
+              <!-- Rendered via script.js -->
+            </ul>
+          </div>
+
+          <!-- Socratic Thought Experiment Box (explain-like-socrates) -->
+          <div class="socratic-box" id="lesson-socratic-block">
+            <div class="socratic-header">
+              <span>🏛️</span> Thí nghiệm tư duy Socrates: Đối thoại khai phóng
+            </div>
+            <div class="socratic-body" id="socratic-dialogue-text">
+              <!-- Rendered via script.js -->
+            </div>
+            <div class="socratic-reflection" id="socratic-reflection-text">
+              <!-- Rendered via script.js -->
+            </div>
+          </div>
+
+          <!-- Deep Dive Core Body -->
+          <div class="lesson-body" id="lesson-body-content">
+            <!-- Rendered via script.js -->
+          </div>
+
+          <!-- Interactive Hands-on Simulator -->
+          <div class="simulator-card" id="lesson-simulator-card">
+            <div class="simulator-header">
+              <div class="simulator-title">
+                <span>⚙️</span> <span id="simulator-title-text">Phòng thí nghiệm tương tác</span>
+              </div>
+              <span class="meta-pill" id="simulator-mode-tag">Live Sandbox</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;" id="simulator-desc-text">
+              Bấm nút bên dưới để trực tiếp quan sát hành vi runtime của React:
+            </p>
+            <div class="simulator-controls" id="simulator-controls-container">
+              <!-- Interactive buttons -->
+            </div>
+            <div class="simulator-output" id="simulator-output-box">
+              Trạng thái ban đầu: Sẵn sàng thử nghiệm.
+            </div>
+          </div>
+
+          <!-- Flashcards Section (lesson-generator 3D Flip pattern) -->
+          <div class="flashcards-section">
+            <div class="section-title">
+              <span>🎴</span> Thẻ ghi nhớ Flashcards (Bấm vào thẻ để lật)
+            </div>
+            <div class="flashcards-grid" id="flashcards-container">
+              <!-- Rendered via script.js -->
+            </div>
+          </div>
+
+          <!-- Knowledge Check Quiz -->
+          <div class="quiz-section">
+            <div class="section-title">
+              <span>🧠</span> Kiểm tra truy hồi kiến thức (Knowledge Check)
+            </div>
+            <div class="quiz-card" id="quiz-container">
+              <!-- Rendered via script.js -->
+            </div>
+          </div>
+
+          <!-- Source Traceability Rail -->
+          <div class="source-rail">
+            <div>
+              <strong>Truy vết giáo trình:</strong> <span id="source-slide-text">Tuần 06 — Slide 03–09</span>
+            </div>
+            <div class="source-rail-links">
+              <a href="#" class="source-badge" id="btn-view-kb" title="Mở cẩm nang Markdown">
+                📄 Xem Tri thức KNOWLEDGE_BASE.md
+              </a>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation Footer -->
+          <footer class="lesson-nav-footer">
+            <button class="btn btn-secondary" id="btn-prev-lesson">
+              ← Bài trước
+            </button>
+            <button class="btn btn-primary" id="btn-mark-complete">
+              ✓ Đánh dấu đã học xong
+            </button>
+            <button class="btn btn-secondary" id="btn-next-lesson">
+              Bài kế tiếp →
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- TAB 2: EXAMPREP AI HUB -->
+      <section id="section-examprep" class="tab-pane" style="display: none;" aria-labelledby="tab-btn-examprep">
+        <div class="lesson-card">
+          <header class="lesson-header">
+            <div class="lesson-meta-bar">
+              <span class="meta-pill highlight">ExamPrep AI</span>
+              <span class="meta-pill">Xác suất cao xuất hiện trong đề thi</span>
+              <span class="meta-pill">Phân tầng: Easy → Medium → Hard</span>
+            </div>
+            <h2 class="lesson-main-title">Trung Tâm Luyện Thi Trọng Điểm ReactJS</h2>
+            <p class="lesson-subtitle">Được cấu trúc theo quy chuẩn `examprep-ai`: Định nghĩa ngắn gọn, lý giải bản chất, bẫy trắc nghiệm và câu hỏi viết code.</p>
+          </header>
+
+          <div class="exam-filters" id="exam-filter-buttons">
+            <button class="filter-btn active" data-filter="all">Tất cả (15 câu)</button>
+            <button class="filter-btn" data-filter="easy">🟩 Dễ (5 câu gỡ điểm)</button>
+            <button class="filter-btn" data-filter="medium">🟨 Trung bình (6 câu lý giải/code trace)</button>
+            <button class="filter-btn" data-filter="hard">🟥 Khó (4 câu bẫy/tối ưu)</button>
+          </div>
+
+          <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;" id="exam-questions-list">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: REQRES LIVE LAB (SLIDE 46) -->
+      <section id="section-reqres" class="tab-pane" style="display: none;" aria-labelledby="tab-btn-reqres">
+        <div class="reqres-lab">
+          <header class="reqres-header">
+            <div class="lesson-meta-bar">
+              <span class="meta-pill highlight">Bài tập Slide 46</span>
+              <span class="meta-pill">API https://reqres.in</span>
+              <span class="meta-pill">frontend-api-integration-patterns</span>
+              <span class="meta-pill">react-ui-patterns</span>
+            </div>
+            <h2 class="lesson-main-title">Lab Thực Hành: Ứng Dụng Khai Thác ReqRes.in API</h2>
+            <p class="lesson-subtitle">Triển khai đầy đủ: Tìm kiếm Debounced 400ms, Phân trang dữ liệu, Chống Race condition bằng AbortController, Skeleton Loader, và Xử lý lỗi chuẩn mực.</p>
+          </header>
+
+          <!-- Controls Bar -->
+          <div class="reqres-controls">
+            <div class="reqres-search-wrap">
+              <input type="text" id="reqres-search-input" class="reqres-input" placeholder="🔍 Tìm kiếm theo tên (ví dụ: George, Janet, Emma)...">
+            </div>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <button class="btn btn-secondary" id="reqres-page-1-btn">Trang 1</button>
+              <button class="btn btn-secondary" id="reqres-page-2-btn">Trang 2</button>
+              <button class="btn btn-primary" id="reqres-trigger-race-test" title="Gửi liên tiếp 2 request để kiểm tra khả năng tự hủy của AbortController">
+                🧪 Test Race Condition
+              </button>
+            </div>
+          </div>
+
+          <!-- Real-time Status Banner -->
+          <div id="reqres-status-banner" style="margin-bottom: 1rem; padding: 0.65rem 1rem; border-radius: var(--radius-sm); font-size: 0.85rem; background: var(--bg-color); border: 1px solid var(--border-color); font-family: var(--font-mono);">
+            Trạng thái tín hiệu AbortController: 🟢 Idle (Sẵn sàng)
+          </div>
+
+          <!-- Users Grid / Skeleton -->
+          <div class="reqres-users-grid" id="reqres-users-grid">
+            <!-- Dynamic users or skeletons -->
+          </div>
+
+          <!-- Code Architecture Viewer -->
+          <div style="margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+            <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;">
+              📐 Kiến Trúc Kỹ Thuật (Áp dụng theo Frontend API Patterns):
+            </h4>
+            <div class="code-block-wrap">
+              <div class="code-header">
+                <span>useReqResUsers.js — Triệt tiêu Race Condition & UI Flashing</span>
+                <span>Production Pattern</span>
+              </div>
+              <pre class="code-body"><code><span class="code-keyword">useEffect</span>(() =&gt; {
+  <span class="code-keyword">const</span> controller = <span class="code-keyword">new</span> <span class="code-fn">AbortController</span>();
+  
+  <span class="code-keyword">const</span> loadUsers = <span class="code-keyword">async</span> () =&gt; {
+    <span class="code-keyword">try</span> {
+      <span class="code-fn">setLoading</span>(<span class="code-keyword">true</span>);
+      <span class="code-keyword">const</span> res = <span class="code-keyword">await</span> <span class="code-fn">fetch</span>(<span class="code-str">`https://reqres.in/api/users?page=${page}`</span>, {
+        signal: controller.signal <span class="code-comment">// Móc signal vào fetch</span>
+      });
+      <span class="code-keyword">const</span> json = <span class="code-keyword">await</span> res.<span class="code-fn">json</span>();
+      <span class="code-fn">setUsers</span>(json.data);
+    } <span class="code-keyword">catch</span> (err) {
+      <span class="code-keyword">if</span> (err.name === <span class="code-str">'AbortError'</span>) <span class="code-keyword">return</span>; <span class="code-comment">// Bỏ qua thông báo khi người dùng gõ tiếp</span>
+      <span class="code-fn">setError</span>(err.message);
+    } <span class="code-keyword">finally</span> {
+      <span class="code-fn">setLoading</span>(<span class="code-keyword">false</span>);
+    }
+  };
+
+  <span class="code-fn">loadUsers</span>();
+  <span class="code-keyword">return</span> () =&gt; controller.<span class="code-fn">abort</span>(); <span class="code-comment">// Hủy ngay request trước khi page hoặc search đổi!</span>
+}, [page, debouncedSearch]);</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: READINESS DASHBOARD -->
+      <section id="section-dashboard" class="tab-pane" style="display: none;" aria-labelledby="tab-btn-dashboard">
+        <div class="lesson-card">
+          <header class="lesson-header">
+            <div class="lesson-meta-bar">
+              <span class="meta-pill highlight">Exam Readiness Dashboard</span>
+              <span class="meta-pill">Đánh giá năng lực thời gian thực</span>
+            </div>
+            <h2 class="lesson-main-title">Bảng Đo Lường Mức Độ Sẵn Sàng Thi Cử</h2>
+            <p class="lesson-subtitle">Tổng hợp từ số bài học đã hoàn thành, câu hỏi trắc nghiệm đã làm đúng và độ thành thạo các nhóm chủ đề.</p>
+          </header>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+            <div style="background: var(--bg-color); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; text-align: center;">
+              <div style="font-size: 2.2rem; font-weight: 800; color: var(--accent-color);" id="metric-completion-rate">0%</div>
+              <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-top: 0.25rem;">Bài học hoàn tất</div>
+            </div>
+
+            <div style="background: var(--bg-color); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; text-align: center;">
+              <div style="font-size: 2.2rem; font-weight: 800; color: var(--success-color);" id="metric-quiz-accuracy">0/8</div>
+              <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-top: 0.25rem;">Quiz trả lời chính xác</div>
+            </div>
+
+            <div style="background: var(--bg-color); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; text-align: center;">
+              <div style="font-size: 2.2rem; font-weight: 800; color: var(--info-color);" id="metric-readiness-band">Khởi động</div>
+              <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-top: 0.25rem;">Điểm thi dự phóng: 6.5 - 9.5</div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">Ma Trận Năng Lực Theo Chủ Đề (Syllabus Coverage):</h3>
+          <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem;">
+                <span>1. Lifecycle chuyển dịch & Pipeline Render - Commit (Slide 03 - 16)</span>
+                <span id="prog-cat-1">0%</span>
+              </div>
+              <div style="height: 8px; background: var(--border-color); border-radius: 99px; overflow: hidden;">
+                <div id="prog-bar-cat-1" style="height: 100%; width: 0%; background: var(--accent-color); transition: width 0.4s ease;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem;">
+                <span>2. Hooks cơ bản & Tối ưu hóa memo (Slide 18 - 30)</span>
+                <span id="prog-cat-2">0%</span>
+              </div>
+              <div style="height: 8px; background: var(--border-color); border-radius: 99px; overflow: hidden;">
+                <div id="prog-bar-cat-2" style="height: 100%; width: 0%; background: var(--info-color); transition: width 0.4s ease;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem;">
+                <span>3. Triết lý Pure Component & React.StrictMode (Slide 31 - 36)</span>
+                <span id="prog-cat-3">0%</span>
+              </div>
+              <div style="height: 8px; background: var(--border-color); border-radius: 99px; overflow: hidden;">
+                <div id="prog-bar-cat-3" style="height: 100%; width: 0%; background: var(--success-color); transition: width 0.4s ease;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem;">
+                <span>4. Side Effects, useLayoutEffect & ReqRes API (Slide 37 - 46)</span>
+                <span id="prog-cat-4">0%</span>
+              </div>
+              <div style="height: 8px; background: var(--border-color); border-radius: 99px; overflow: hidden;">
+                <div id="prog-bar-cat-4" style="height: 100%; width: 0%; background: var(--warning-color); transition: width 0.4s ease;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 2rem; padding: 1.25rem; background: var(--surface-hover); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--accent-color); margin-bottom: 0.5rem;">
+              💡 Lời khuyên chiến thuật từ ExamPrep AI:
+            </h4>
+            <p style="font-size: 0.9rem; line-height: 1.6;">
+              - Ôn kỹ các câu hỏi 🟩 Dễ (Định nghĩa Pure component, 2 quy tắc hooks, render snapshot). Đây là điểm số chắc chắn (guaranteed marks).<br>
+              - Đối với câu hỏi code: Nhớ quy tắc cập nhật `setCount(prev => prev + 1)` và luôn viết hàm `return () => controller.abort()` trong `useEffect` khi fetch API.<br>
+              - Đừng nhầm lẫn giữa `render` và `mount`: Component re-render không làm mất state nếu vị trí trong cây và `key` được giữ nguyên!
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

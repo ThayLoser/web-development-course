@@ -1,0 +1,347 @@
+:root {
+  --primary-color: #0d6efd;
+  --primary-hover: #0b5ed7;
+  --success-color: #198754;
+  --success-hover: #157347;
+  --text-dark: #212529;
+  --text-muted: #6c757d;
+  --bg-app: #f4f6f9;
+  --bg-card: #ffffff;
+  --bg-header: #f8f9fa;
+  --bg-thead: #e8f0fe;
+  --border-color: #dee2e6;
+  --border-radius: 6px;
+  --shadow-window: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* Khung cửa sổ chính bao quanh ứng dụng (như trong ảnh mẫu) */
+.app-container {
+  width: 100%;
+  max-width: 960px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: var(--shadow-window);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. Header / Navbar */
+.app-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background-color: #ffffff;
+}
+
+.home-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+.home-btn:hover {
+  transform: scale(1.08);
+}
+
+.home-icon-svg {
+  width: 28px;
+  height: 28px;
+  fill: #1a2a44;
+}
+
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.search-input {
+  padding: 0.38rem 0.75rem;
+  font-size: 0.95rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  outline: none;
+  min-width: 200px;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.search-input:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.search-btn {
+  padding: 0.38rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--success-color);
+  background-color: transparent;
+  border: 1px solid var(--success-color);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+.search-btn:hover {
+  background-color: var(--success-color);
+  color: #ffffff;
+}
+
+.clear-search-btn {
+  padding: 0.38rem 0.6rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background-color: transparent;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.clear-search-btn:hover {
+  background-color: #e9ecef;
+  color: var(--text-dark);
+}
+
+/* 2. Thân ứng dụng: Bố cục 2 cột (Side Bar & Main Content) */
+.app-body {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background-color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .app-body {
+    flex-direction: column;
+  }
+}
+
+/* Panel Card Chung */
+.panel-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+.panel-body {
+  padding: 1.25rem;
+}
+
+/* Cột Trái: Side Bar */
+.sidebar-panel {
+  flex: 0 0 240px;
+}
+
+@media (max-width: 768px) {
+  .sidebar-panel {
+    flex: 1 1 auto;
+  }
+}
+
+.sidebar-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.35;
+}
+
+/* Cột Phải: Main Content */
+.main-panel {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Bảng dữ liệu người dùng (User Table) */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.user-table thead th {
+  background-color: var(--bg-thead);
+  color: var(--text-dark);
+  font-weight: 700;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid #d0d7de;
+}
+
+.user-table tbody td {
+  padding: 0.85rem 0.85rem;
+  border-bottom: 1px solid #eef2f6;
+  vertical-align: middle;
+  color: var(--text-dark);
+}
+
+.user-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.user-id-cell {
+  font-weight: 700;
+  width: 48px;
+}
+
+.user-avatar-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* Trạng thái Loading và Thông báo */
+.loading-box {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-muted);
+}
+
+.spinner {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(13, 110, 253, 0.2);
+  border-radius: 50%;
+  border-top-color: var(--primary-color);
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-banner {
+  background-color: #f8d7da;
+  color: #842029;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+}
+
+/* 3. Phân trang (Pagination) */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1.25rem;
+  gap: 2px;
+}
+
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  font-size: 0.9rem;
+  color: var(--primary-color);
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease-in-out;
+}
+
+.page-btn:hover:not(:disabled):not(.active) {
+  background-color: #e9ecef;
+  border-color: #dee2e6;
+  color: var(--primary-hover);
+}
+
+.page-btn.active {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.page-btn:disabled {
+  color: #6c757d;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 4. Footer */
+.app-footer {
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-header);
+  padding: 0.85rem 1.5rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Search Status Tag */
+.search-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.65rem;
+  background-color: #e7f1ff;
+  color: var(--primary-color);
+  border-radius: 4px;
+  font-size: 0.82rem;
+  margin-bottom: 0.85rem;
+}
